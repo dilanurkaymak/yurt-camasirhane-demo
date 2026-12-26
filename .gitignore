@@ -1,0 +1,16 @@
+.env
+.env.*
+.kulup-token
+*.xlsx
+*.xls
+*.csv
+*.ndjson
+*.zip
+*.sql
+*.log
+outputs/
+supabase/
+privacy-config.js
+node_modules/
+.DS_Store
+Thumbs.db
