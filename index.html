@@ -70,6 +70,10 @@ body:before{display:none}
 @media(max-width:880px){.custom{align-items:center;text-align:center}.art{width:40%}.entry button{padding:12px}.pitch p{font-size:16px}}
 @media(max-width:660px){.brandbar{padding:15px 2px}.brandbar b{font-size:17px;gap:6px}.toplink{font-size:13px;padding:8px 12px}.intro{max-width:none}.pitch{padding:24px 20px 20px;border-radius:22px}.pitch h1{font-size:clamp(29px,7.9vw,41px);margin:25px 0 12px}.pitch p{font-size:16px}.art{width:86px;right:2px;top:0}.pitch:after{width:120px;right:-40px;top:-66px}.kicker{margin:6px 0 0;font-size:11px;letter-spacing:.08em}.entry{gap:8px;margin-top:17px}.intro .metric{font-size:13px;gap:4px;margin-top:15px;display:block}.metric b{font-size:14px}.custom{padding:23px 5px;text-align:left;align-items:flex-start}.demo,.guide{padding-inline:4px}.heading-actions{grid-template-columns:1fr}.controls{max-width:390px}.compact-row .button{padding:7px}.dashboard-heading h1{font-size:25px}.compact-row strong{font-size:14px}}
 
+.reach{width:min(1120px,92%);margin:22px auto 32px;padding:22px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px}
+.reach strong{margin-right:auto;color:var(--ink);font-size:18px}.reach a{display:inline-flex;gap:9px;align-items:center;padding:12px 15px;background:white;border:1px solid var(--line);border-radius:12px;color:var(--teal-dark);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.reach a:hover,.reach a:focus-visible{border-color:var(--teal);text-decoration:underline}.reach svg{flex:none}
+@media(max-width:680px){.reach>*{width:100%}}
 .flow{width:min(1120px,92%);margin:24px auto;background:white;border-radius:24px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
 .flow *{box-sizing:border-box}.flow .grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:clamp(20px,3vw,42px);align-items:center}
 .flow h2{font-size:clamp(26px,3vw,39px);line-height:1.12;letter-spacing:-.04em;margin:14px 0}
@@ -158,7 +162,12 @@ body:before{display:none}
           </section>
           <section class="card admin-card admin-bookings-card"><p class="eyebrow">ÖNÜMÜZDEKİ 5 GÜN</p><div class="admin-bookings-heading"><h3>Rezervasyonlar</h3><span id="adminReservationCount" class="count-pill">Yükleniyor…</span></div><label class="field-label admin-machine-filter-label" for="adminReservationMachineFilter">Makine numarasına göre filtrele</label><select id="adminReservationMachineFilter" class="text-field"><option value="all">Tüm makineler</option><option value="1">1 · Yıkama 1 + Kurutma 1</option><option value="2">2 · Yıkama 2 + Kurutma 2</option><option value="3">3 · Yıkama 3 + Kurutma 3</option><option value="4">4 · Yıkama 4 + Kurutma 4</option><option value="5">5 · Yıkama 5 + Kurutma 5</option></select><div id="adminReservationsList" class="compact-list"></div></section>
         </div>
-        </section></section></main><dialog id="bookingDialog" class="modal modal-narrow" aria-labelledby="bookingTitle">
+        </section></section></main>
+<footer class="reach" aria-label="Çamaşır Sepetim iletişim">
+ <strong>Çamaşır Sepetim</strong>
+ <a href="https://x.com/camasirsepetim" target="_blank" rel="noopener noreferrer" aria-label="X hesabımız @camasirsepetim"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.8 8.9L23 22h-6.9l-5.4-7.1L4.5 22H1.4l7.9-9.1L1 2h7.1l4.9 6.5L18.9 2Zm-1.7 18h2L7 3.9H4.8Z"/></svg>@camasirsepetim</a>
+ <a href="mailto:camasirsepeti@gmail.com"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>camasirsepeti@gmail.com</a>
+</footer><dialog id="bookingDialog" class="modal modal-narrow" aria-labelledby="bookingTitle">
     <div class="modal-header"><div><p class="eyebrow">YERİNİZİ AYIRIN</p><h2 id="bookingTitle">Yeni rezervasyon</h2></div><button class="icon-button" data-close-dialog="bookingDialog" type="button" aria-label="Kapat">×</button></div>
     <form id="bookingForm" class="form-stack">
       <label class="field-label" for="bookingDate">Tarih</label><input id="bookingDate" class="text-field" type="date" required>
@@ -829,7 +838,7 @@ body:before{display:none}
       const details = node('div');
       details.append(node('strong', '', `${displayDate(item.reservation_date)} · ${item.start_time}–${item.end_time}`));
       details.append(node('span', '', item.full_name || (item.is_legacy ? 'Eski rezervasyon' : 'Öğrenci')));
-      
+
       row.append(details);
       return row;
     });
