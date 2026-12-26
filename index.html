@@ -99,7 +99,7 @@ body:before{display:none}
 .flow #rewind{flex-basis:100%;background:transparent;color:#384968;text-decoration:underline;padding:5px}
 .ops{scroll-margin-top:90px}
 .ops p{font-size:15px;line-height:1.5;margin:0}
-.ops aside{margin:0 0 12px}
+.ops aside{margin:0}
 .ops #returnFlow[hidden]{display:none}
 .ops #returnFlow{margin-bottom:16px}
 .admin-grid{grid-template-columns:1fr;gap:12px}
@@ -112,9 +112,13 @@ body:before{display:none}
 .flow .actions #step.optional+#alternative{background:var(--teal);color:white}
 .ops aside{background:#fff4df;border-radius:12px;padding:15px;color:#674409;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ops aside[hidden],.ops button[hidden]{display:none}
-.ops aside.done{background:#e2f7ee;color:#175342}
+
+ .dashboard-heading #helpStatus{font-size:15px;line-height:1.45;color:#22604d}
+ .dashboard-heading #helpStatus.pending{color:#884009;font-weight:650}
+ .ops aside p{flex:1 1 240px}
+
 .ops aside button{font-size:14px;background:var(--teal);border:0;border-radius:10px;color:white;padding:12px}
-.ops #returnFlow{font-size:14px;background:none;color:var(--teal-dark);border:0;padding:12px 0 0;text-decoration:underline}
+.ops #returnFlow{font-size:14px;background:none;color:var(--teal-dark);border:0;padding:10px 0;text-decoration:underline}
 .downtime-confirm-dialog .downtime-confirm-actions{flex-wrap:wrap}
 
 </style><body><nav class="brandbar"><b><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><rect width="32" height="34" rx="9" fill="var(--teal)"/><circle cx="16" cy="19" r="9" stroke="white" stroke-width="2" fill="none"/><path d="M7 19q4-4 9 0t9 0M7 6h6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>Çamaşır Sepetim</b><a class="toplink" href="#iletisim">İletişimi dene</a></nav><section class="pitch"><div class="intro"><div class="kicker">RANDEVU SİSTEMİ</div>
@@ -150,7 +154,7 @@ body:before{display:none}
 <div class="guide"><strong id="help"></strong> Örnek kayıtlar sayfa yenilendiğinde sıfırlanır.</div>
 <main class="page-shell"><section id="studentPanel" class="dashboard">
       <div class="dashboard-heading card">
-        <div><p class="eyebrow">KİŞİSEL ALANINIZ</p><h1>Rezervasyonlarım</h1><p>Rezervasyonlarınızı takip edin ve uygun bir makine saati ayırın.</p></div>
+        <div><p class="eyebrow">KİŞİSEL ALANINIZ</p><h1>Rezervasyonlarım</h1><p>Rezervasyonlarınızı takip edin ve uygun bir makine saati ayırın.</p><p id="helpStatus" role="status" class="is-hidden">Bekleyen yardım talebi yok.</p></div>
         <div class="heading-actions">
           <button id="openCalendarButton" class="button button-secondary" type="button"><span aria-hidden="true">▦</span> Doluluk takvimi</button>
           <button id="openBookingButton" class="button button-primary" type="button"><span aria-hidden="true">＋</span> Yeni rezervasyon</button>
@@ -187,7 +191,7 @@ body:before{display:none}
             <p class="field-help">Aktif kapatma aralıkları “Kapalı · Bakım aralığı” olarak görünür. Aralıkta rezervasyon varsa, kapatmadan önce listelenir ve onayınızla iptal edilir.</p>
             <div id="downtimeList" class="compact-list"></div>
           </details>
-          <section class="card admin-card admin-bookings-card"><p class="eyebrow">ÖNÜMÜZDEKİ 5 GÜN</p><div class="admin-bookings-heading"><h3>Rezervasyonlar</h3><span id="adminReservationCount" class="count-pill">Yükleniyor…</span></div><label class="field-label admin-machine-filter-label" for="adminReservationMachineFilter">Makine numarasına göre filtrele</label><select id="adminReservationMachineFilter" class="text-field"><option value="all">Tüm makineler</option><option value="1">1 · Yıkama 1 + Kurutma 1</option><option value="2">2 · Yıkama 2 + Kurutma 2</option><option value="3">3 · Yıkama 3 + Kurutma 3</option><option value="4">4 · Yıkama 4 + Kurutma 4</option><option value="5">5 · Yıkama 5 + Kurutma 5</option></select><div id="adminReservationsList" class="compact-list"></div></section>
+          <section class="card admin-card admin-bookings-card"><p class="eyebrow">ÖNÜMÜZDEKİ 5 GÜN</p><div class="admin-bookings-heading"><h3>Rezervasyonlar</h3></div><label class="field-label admin-machine-filter-label" for="adminReservationMachineFilter">Makine numarasına göre filtrele</label><select id="adminReservationMachineFilter" class="text-field"><option value="all">Tüm makineler</option><option value="1">1 · Yıkama 1 + Kurutma 1</option><option value="2">2 · Yıkama 2 + Kurutma 2</option><option value="3">3 · Yıkama 3 + Kurutma 3</option><option value="4">4 · Yıkama 4 + Kurutma 4</option><option value="5">5 · Yıkama 5 + Kurutma 5</option></select><div id="adminReservationsList" class="compact-list"></div></section>
         </div>
         </section></section></main>
 <footer class="reach" aria-label="Çamaşır Sepetim iletişim">
@@ -764,8 +768,6 @@ body:before{display:none}
       demoStore.rpc('admin_list_laundry_downtimes')
     ]);
     adminBookingsCache = bookingsResult.data || [];
-    document.querySelector('.dashboard-heading h1+p').textContent =
-      'Önümüzdeki ' + el('horizon').value + ' gün içinde toplam ' + adminBookingsCache.length + ' randevu var.';
     adminBookingsError = bookingsResult.error;
     renderAdminBookings(adminBookingsCache, adminBookingsError);
     renderDowntimes(downtimeResult.data || [], downtimeResult.error);
@@ -773,10 +775,8 @@ body:before{display:none}
 
   function renderAdminBookings(bookings, error) {
     const list = el('adminReservationsList');
-    const count = el('adminReservationCount');
     const filter = el('adminReservationMachineFilter');
     if (error) {
-      if (count) count.textContent = 'Yüklenemedi';
       list.replaceChildren(node('div', 'empty-state', 'Yönetici kayıtları yüklenemedi.'));
       return;
     }
@@ -784,7 +784,6 @@ body:before{display:none}
     const filteredBookings = selectedPair === 'all'
       ? bookings
       : bookings.filter(booking => Math.ceil(Number(booking.machine_id) / 2) === Number(selectedPair));
-    if (count) count.textContent = `${filteredBookings.length} kayıt`;
     if (!filteredBookings.length) {
       const emptyMessage = selectedPair === 'all'
         ? 'Yaklaşan rezervasyon bulunmuyor.'
@@ -1044,7 +1043,8 @@ async function switchRole(admin){
  document.querySelector('.list-card').classList.toggle('is-hidden',admin);
  document.querySelector('.dashboard-heading h1').textContent=admin?'Yönetim paneli':'Rezervasyonlarım';
  document.querySelector('.dashboard-heading .eyebrow').textContent=admin?'ÖRNEK YURT':'DEMO ÖĞRENCİ';
- document.querySelector('.dashboard-heading h1+p').textContent=admin?'Ortak çamaşırhanenin doluluğunu ve bakım planını yönetin.':'Rezervasyonlarınızı takip edin ve uygun bir makine saati ayırın.';
+ document.querySelector('.dashboard-heading h1+p').classList.toggle('is-hidden',admin);
+ el('helpStatus').classList.toggle('is-hidden',!admin);
  el('adminReservationMachineFilter').value='all';
  await loadStudentDashboard();if(admin)await loadAdminPanel();
 }
@@ -1086,9 +1086,10 @@ el('horizon').onchange=async()=>{
  function update(){
    const waiting=!direct&&index===6,closed=!direct&&index===8
    $('returnFlow').hidden=!(waiting||closed)
-   $('ticket').hidden=!(waiting||closed)
-   $('ticket').classList.toggle('done',closed)
-   $('ticketNote').textContent=closed?'Yıkama 2 · Sorun çözüldü.':reason
+   $('ticket').hidden=!waiting
+   $('ticketNote').textContent=waiting?reason:''
+   $('helpStatus').classList.toggle('pending',waiting)
+   $('helpStatus').textContent=waiting?'Bir öğrenci yardım istiyor.':'Bekleyen yardım talebi yok.'
    $('resolve').hidden=!waiting
    $('returnFlow').textContent=direct?'İletişim örneğine dön':'Hatırlatma örneğine dön'
  }
@@ -1100,7 +1101,7 @@ el('horizon').onchange=async()=>{
      $('overview').scrollIntoView({block:'start'})
      return
    }else{
-     if(index===4||index===5)reason=index===4?'Yardım talebi · Yıkama 2, 11.15. İki hatırlatmaya rağmen makine dolu.':'Yardım talebi · Yıkama 2, 11.02. Öğrenci makinenin hâlâ dolu olduğunu bildirdi.'
+     if(index===4||index===5)reason=index===4?'Yıkama 2 · 11.15 — İki hatırlatmaya rağmen çamaşırlar alınmadı.':'Yıkama 2 · 11.02 — Öğrenci makinenin hâlâ dolu olduğunu bildirdi.'
      index=[1,2,7,4,6,6,0,0,0][index]
    }
    paint()
