@@ -93,6 +93,23 @@ body:before{display:none}
 .flow [hidden]{display:none!important}
 .flow select{padding:7px;margin:12px 0 4px}
 @media(max-width:760px){.flow .grid{grid-template-columns:1fr;gap:16px;padding:16px}.flow .screen{padding:14px}.flow p{font-size:15px}.flow{margin:10px auto}.flow .tabs button{padding:10px 5px}.flow h2{margin:8px 0}}
+
+.flow #alternative{color:var(--teal-dark);background:white;border:1px solid var(--teal);flex:1}
+.flow .actions button{min-height:44px}
+.flow #rewind{flex-basis:100%;background:transparent;color:#384968;text-decoration:underline;padding:5px}
+.ops{margin:0 0 18px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px;scroll-margin-top:100px}
+.ops h3{font-size:19px;margin:0 0 5px}
+.ops p{font-size:14px;line-height:1.5;margin:0}
+.ops .numbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.numbers div{background:var(--teal-soft);padding:14px;border-radius:12px;line-height:1.35;font-size:14px}
+.numbers b{display:block;font-size:26px;color:var(--teal-dark)}
+.ops aside{background:#fff4df;border-radius:12px;padding:15px;color:#674409;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ops aside[hidden],.ops button[hidden]{display:none}
+.ops aside.done{background:#e2f7ee;color:#175342}
+.ops aside button{font-size:14px;background:var(--teal);border:0;border-radius:10px;color:white;padding:12px}
+.ops #returnFlow{font-size:14px;background:none;color:var(--teal-dark);border:0;padding:12px 0 0;text-decoration:underline}
+.downtime-confirm-dialog .downtime-confirm-actions{flex-wrap:wrap}
+@media(max-width:800px){.ops .numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.numbers div:last-child{grid-column:span 2}.ops{padding:14px}.numbers div{padding:10px}}
 </style><body><nav class="brandbar"><b><svg width="32" height="34" viewBox="0 0 32 34" aria-hidden="true"><rect width="32" height="34" rx="9" fill="var(--teal)"/><circle cx="16" cy="19" r="9" stroke="white" stroke-width="2" fill="none"/><path d="M7 19q4-4 9 0t9 0M7 6h6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>Çamaşır Sepetim</b><a class="toplink" href="#schedule">Takvime git</a></nav>
 <section class="flow" id="iletisim"><div class="grid"><div>
 <span class="tag">ÇAMAŞIR SEPETİM · ETKİLEŞİMLİ DEMO</span>
@@ -100,11 +117,11 @@ body:before{display:none}
 
 <p id="explain"></p>
 <label id="avatarChoice">Yurt maskotu <select id="avatar"><option value="Damla">Damla</option><option value="Köpük">Köpük</option><option value="Asistan">Sade görünüm</option></select></label>
-<div><small>Örnek senaryo · Gerçek bildirim, mesaj veya arama gönderilmez.</small></div></div>
+<div><small>Örnek senaryo · Süreler hızlandırıldı. Gerçek bildirim, mesaj veya arama gönderilmez.</small></div></div>
 <div class="screen">
 <div class="character"><svg id="face" width="46" height="48" viewBox="0 0 50 52" aria-hidden="true"><path id="drop" fill="#3157d0" d="M25 1Q46 22 46 30A21 21 0 0 1 4 30Q4 22 25 1"/><path d="M17 27v3m16-3v3m-13 6q5 5 10 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span id="persona"></span></div>
 <div class="bubble" aria-live="polite" aria-atomic="true"><small id="who"></small><p id="notice"></p></div>
-<div class="actions"><button id="step"></button><button id="rewind">Başa dön</button></div>
+<div class="actions"><button id="step"></button><button id="alternative" hidden></button><button id="rewind">Başa dön</button></div>
 </div></div></section><div style="display:none"><button id="tryStudent"></button><button id="tryAdmin"></button></div><section class="custom" id="custom"><div><h2>Yurdunuza göre deneyin</h2><p>Örnek takvimi yurdunuza göre düzenleyin. Temayı, takvim süresini ve bakım panelini değiştirebilirsiniz.</p></div>
 <div class="controls"><div><b>Tema</b><div class="swatches"><button aria-label="Mavi" aria-pressed="true" data-tone="#3559d6"></button><button aria-label="Petrol yeşili" data-tone="#0b675e"></button><button aria-label="Mor" data-tone="#754295"></button></div></div>
 <label>Takvim<select id="horizon"><option value="3">3 gün</option><option value="5" selected>5 gün</option><option value="8">8 gün</option><option value="14">14 gün</option></select></label>
@@ -133,7 +150,20 @@ body:before{display:none}
       </section>
 
       <section id="adminPanel" class="admin-panel is-hidden">
-        <div class="section-heading admin-heading"><div><p class="eyebrow">YÖNETİCİ</p><h2>Makine ve rezervasyon yönetimi</h2></div><span class="admin-pill">Yetkili hesap</span></div>
+        <div class="section-heading admin-heading"><div><p class="eyebrow">YÖNETİCİ</p><h2>Makine ve rezervasyon yönetimi</h2></div><span class="admin-pill">Örnek yönetici</span></div>
+        <section class="ops" id="overview" aria-label="Yönetici özeti" tabindex="-1">
+  <h3>Çamaşırhane özeti</h3>
+  <p>Örnek veriler · Seçili takvimdeki tüm makineler ve denediğiniz asistan senaryosu</p>
+  <div class="numbers">
+    <div><b id="totalCount">0</b>Randevu</div>
+    <div><b id="washCount">0</b>Yıkama</div>
+    <div><b id="dryCount">0</b>Kurutma</div>
+    <div><b id="autoCount">0</b>Asistanla çözülen</div>
+    <div><b id="openCount">0</b>Görevli bekleyen</div>
+  </div>
+  <aside id="ticket" hidden><p id="ticketNote" role="status"></p><button id="resolve">Sorun çözüldü</button></aside>
+  <button id="returnFlow">Hatırlatma örneğine dön</button>
+</section>
         <div class="admin-grid">
           <section class="card admin-card"><p class="eyebrow">BAKIM PLANI</p><h3>Makineyi geçici kapat</h3>
             <form id="downtimeForm" class="admin-form">
@@ -179,9 +209,11 @@ body:before{display:none}
     <div class="modal-header"><div><p class="eyebrow">REZERVASYON ETKİSİ</p><h2 id="downtimeConfirmTitle">Makineyi kapat</h2></div><button class="icon-button" id="closeDowntimeConfirmButton" type="button" aria-label="Kapat">×</button></div>
     <p id="downtimeConfirmSummary" class="modal-lead"></p>
     <div id="downtimeConfirmList" class="downtime-confirm-list" aria-label="İptal edilecek rezervasyonlar"></div>
-    <p class="field-help downtime-confirm-help">Devam ederseniz listedeki tüm rezervasyonlar iptal edilir. Öğrencilere otomatik bildirim gönderilmez; iletişim için listedeki bilgileri kullanın.</p>
+    <p class="field-help downtime-confirm-help">Onayladığınızda listedeki randevular iptal edilir. Bu örnekte gerçek bildirim gönderilmez.</p>
+    <label style="display:flex;align-items:center;gap:10px;font-size:15px;padding:12px 0"><input type="checkbox" id="notifyAffected" checked> Etkilenen öğrencilere bildirim gönder</label>
+    <p id="maintenancePreview" class="field-help" aria-live="polite"></p>
     <p id="downtimeConfirmMessage" class="status-message" role="status" aria-live="polite"></p>
-    <div class="modal-actions downtime-confirm-actions"><button id="copyDowntimeContactsButton" class="button button-secondary downtime-copy-button" type="button">İletişim listesini kopyala</button><button id="cancelDowntimeConfirmButton" class="button button-secondary" type="button">Vazgeç</button><button id="acceptDowntimeConfirmButton" class="button button-danger" type="button">İptalleri onayla</button></div>
+    <div class="modal-actions downtime-confirm-actions"><button id="cancelDowntimeConfirmButton" class="button button-secondary" type="button">Vazgeç</button><button id="acceptDowntimeConfirmButton" class="button button-danger" type="button">İptalleri onayla</button></div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -218,7 +250,7 @@ body:before{display:none}
   let bookingAvailabilityReady = false;
   let bookingSubmissionPending = false;
   let downtimeSubmissionPending = false;
-  let downtimeContactsText = '';
+
   let adminBookingsCache = [];
   let adminBookingsError = null;
   let selectedCalendarDate = '';
@@ -721,6 +753,10 @@ body:before{display:none}
       demoStore.rpc('admin_list_laundry_downtimes')
     ]);
     adminBookingsCache = bookingsResult.data || [];
+    const wash = adminBookingsCache.filter(b => b.machine_id % 2 === 1).length;
+    el('totalCount').textContent = adminBookingsCache.length;
+    el('washCount').textContent = wash;
+    el('dryCount').textContent = adminBookingsCache.length - wash;
     adminBookingsError = bookingsResult.error;
     renderAdminBookings(adminBookingsCache, adminBookingsError);
     renderDowntimes(downtimeResult.data || [], downtimeResult.error);
@@ -757,7 +793,7 @@ body:before{display:none}
       const detail = node('div');
       const source = booking.is_legacy ? 'Eski sistem · ' : '';
       detail.append(node('strong', '', `${source}${displayDate(booking.reservation_date)} · ${booking.start_time}–${booking.end_time}`));
-      detail.append(node('span', '', `${MACHINES.find(machine => machine.id === booking.machine_id)?.name || 'Makine'} · ${booking.full_name}`));
+      detail.append(node('span', '', `${MACHINES.find(machine => machine.id === booking.machine_id)?.name || 'Makine'} · Randevu #${booking.id}`));
       const cancel = node('button', 'button button-quiet', 'İptal et');
       cancel.type = 'button';
       cancel.addEventListener('click', () => booking.is_legacy
@@ -814,16 +850,18 @@ body:before{display:none}
     const dialog = el('downtimeConfirmDialog');
     const list = el('downtimeConfirmList');
     el('downtimeConfirmSummary').textContent = `${machineName} · ${interval}\n${conflicts.length} rezervasyon iptal edilip kapatma aralığı eklenecek.`;
-    setMessage('downtimeConfirmMessage');
-    downtimeContactsText = conflicts.map(item => {
-      const name = item.full_name || (item.is_legacy ? 'Eski rezervasyon' : 'Öğrenci');
-      return `${displayDate(item.reservation_date)} ${item.start_time}–${item.end_time} · ${name}`;
-    }).join('\n');
+    const notify = el('notifyAffected');
+    notify.checked = true;
+    notify.onchange = () => {
+      el('maintenancePreview').textContent = notify.checked
+        ? 'Önizleme · ' + machineName + ' bakım nedeniyle kapalı. Randevun iptal edildi. Takvimden başka bir saat seçebilirsin.'
+        : 'Bildirim seçeneği kapalı.';
+    };
+    notify.onchange();
     const rows = conflicts.map(item => {
       const row = node('div', 'compact-row');
       const details = node('div');
       details.append(node('strong', '', `${displayDate(item.reservation_date)} · ${item.start_time}–${item.end_time}`));
-      details.append(node('span', '', item.full_name || (item.is_legacy ? 'Eski rezervasyon' : 'Öğrenci')));
 
       row.append(details);
       return row;
@@ -833,7 +871,7 @@ body:before{display:none}
     return new Promise(resolve => {
       const onClose = () => {
         dialog.removeEventListener('close', onClose);
-        downtimeContactsText = '';
+
         resolve(dialog.returnValue === 'confirm');
       };
       dialog.addEventListener('close', onClose);
@@ -887,7 +925,7 @@ body:before{display:none}
         p_expected_conflicts: conflictKeys
       });
       const canceledMessage = conflicts.length
-        ? ` ${conflicts.length} çakışan rezervasyon iptal edildi.`
+        ? ` ${conflicts.length} çakışan rezervasyon iptal edildi. ${el("notifyAffected").checked ? "Örnek bildirim oluşturuldu." : "Bildirim kapalı."}`
         : '';
       setMessage('downtimeMessage', `Bakım aralığı eklendi.${canceledMessage}`, 'success');
       el('downtimeForm').reset();
@@ -919,14 +957,6 @@ body:before{display:none}
     el('closeDowntimeConfirmButton').addEventListener('click', () => el('downtimeConfirmDialog').close('cancel'));
     el('cancelDowntimeConfirmButton').addEventListener('click', () => el('downtimeConfirmDialog').close('cancel'));
     el('acceptDowntimeConfirmButton').addEventListener('click', () => el('downtimeConfirmDialog').close('confirm'));
-    el('copyDowntimeContactsButton').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(downtimeContactsText);
-        setMessage('downtimeConfirmMessage', 'İletişim listesi panoya kopyalandı.', 'success');
-      } catch {
-        setMessage('downtimeConfirmMessage', 'Liste kopyalanamadı. İletişim bilgilerini ekrandan görüntüleyebilirsiniz.', 'error');
-      }
-    });
     el('adminReservationMachineFilter').addEventListener('change', () => {
       renderAdminBookings(adminBookingsCache, adminBookingsError);
     });
@@ -1030,19 +1060,55 @@ el('horizon').onchange=async()=>{
 };})();</script><script>(function run(){
  const $=id=>document.getElementById(id)
  let index=0,direct=false
- const assistant=[
- ['11.00 · Sıradaki öğrenci','Yıkama 2 için randevun başladı. Önceki çamaşırlar hâlâ makinedeyse asistandan yardım iste.','Hatırlatma iste'],
- ['11.00 · Önceki öğrencinin ekranı','Yıkama 2 için süren doldu. Lütfen çamaşırlarını alıp makineyi boşalttığını onayla.','Çamaşırlarımı aldım'],
- ['11.02 · Sıradaki öğrencinin ekranı','Yıkama 2 boşaltıldı. Şimdi çamaşırlarını yerleştirebilirsin. İki öğrencinin de adı ve telefonu gizli kaldı.','Tekrar dene']]
- const manual=[
- ['11.00 · Sıradaki öğrenci','Yıkama 2 dolu. Önceki öğrenci iletişim izni verdiyse telefonuna ulaşabilirsin.','Örnek kişiyi göster'],
- ['İzinli örnek kişi · Öğrenci A','05•• ••• •• •• · Bu yöntemde öğrenciler doğrudan haberleşir. Demoda numara maskelidir.','Örnek mesajı gör'],
- ['Mesaj önizlemesi','Merhaba, Yıkama 2 için sıram geldi. Çamaşırlarını alabilir misin?','Tekrar dene']]
+
+ const views=[
+ ['11.00 · Sıradaki öğrenci','Yıkama 2 için sıran geldi. Makinede çamaşır kaldıysa asistandan yardım iste.','Hatırlatma iste'],
+ ['11.00 · Önceki öğrencinin ekranı','Yıkama 2 için süren doldu. Lütfen çamaşırlarını alıp makineyi boşalttığını onayla.','Çamaşırlarımı aldım','Yanıt gelmezse?'],
+ ['11.02 · Sıradaki öğrencinin ekranı','Önceki öğrenci Yıkama 2’yi boşalttığını bildirdi. Makineyi kontrol edebilir misin?','Makineyi teslim aldım','Makine hâlâ dolu'],
+ ['11.10 · Otomatik hatırlatma','İlk mesaja yanıt gelmedi. Asistan önceki öğrenciye son bir hatırlatma gönderdi.','5 dakika sonra'],
+ ['11.15 · Sıradaki öğrencinin ekranı','İki hatırlatma da yanıtsız kaldı. Görevliye yalnızca makine, saat ve sorun bilgisi iletilecek.','Görevliye bildir'],
+ ['11.02 · Sıradaki öğrencinin ekranı','Makine hâlâ dolu. Görevliden yardım isteyebilirsin. Adın ve telefonun diğer öğrenciyle paylaşılmaz.','Görevliye bildir'],
+ ['Görevli bekleniyor','Yıkama 2 için yardım talebi oluşturuldu. Aynı sorun için tekrar bildirim göndermene gerek yok.','Görevli ekranını gör'],
+ ['Teslim tamamlandı','Yıkama 2 kullanıma hazır. Öğrenciler birbirlerinin bilgilerini görmeden teslimi tamamladı.','Yönetici özetini gör'],
+ ['Görevli yanıtladı','Görevli Yıkama 2 için sorunun çözüldüğünü bildirdi. Makineyi kontrol edebilirsin.','Tekrar dene']]
+ const alternative=$('alternative')
+ let reason=''
+ function update(){
+   const waiting=!direct&&index===6,closed=!direct&&index===8
+   $('autoCount').textContent=Number(!direct&&index===7)
+   $('openCount').textContent=Number(waiting)
+   $('ticket').hidden=!(waiting||closed)
+   $('ticket').classList.toggle('done',closed)
+   $('ticketNote').textContent=closed?'Yıkama 2 · Talep kapatıldı. Öğrenciye örnek bildirim iletildi.':reason
+   $('resolve').hidden=!waiting
+   $('returnFlow').textContent=direct?'İletişim örneğine dön':'Hatırlatma örneğine dön'
+ }
+ function advance(){
+   if(direct)index=(index+1)%3
+   else if(index===6||index===7){
+     $('manager').click()
+     $('overview').focus({preventScroll:true})
+     $('overview').scrollIntoView({block:'start'})
+     return
+   }else{
+     if(index===4||index===5)reason=index===4?'Yıkama 2 · 11.15 · İki hatırlatmaya yanıt gelmedi.':'Yıkama 2 · 11.02 · Boşaltma onayına rağmen makine dolu.'
+     index=[1,2,7,4,6,6,0,0,0][index]
+   }
+   paint()
+ }
+ alternative.onclick=()=>{if(!direct&&[1,2].includes(index)){index=index===1?3:5;paint();$('step').focus({preventScroll:true})}}
+ $('resolve').onclick=()=>{if(!direct&&index===6){index=8;paint();$('returnFlow').focus({preventScroll:true})}}
+ $('returnFlow').onclick=()=>{$('student').click();$('step').focus({preventScroll:true});document.querySelector('.flow .screen').scrollIntoView({block:'center'})}
+
+ const manual=[]
  function paint(){
- const [who,msg,action]=(direct?manual:assistant)[index]
+ const [who,msg,action,other]=(direct?manual:views)[index]
+ alternative.hidden=!other
+ alternative.textContent=other||''
+ update()
  $('who').textContent=who;$('notice').textContent=msg;$('step').textContent=action
  $('rewind').hidden=!index
- $('explain').textContent=direct?'Önceki öğrenci izin verirse sıradaki öğrenci kendisine doğrudan ulaşır.':'Makine doluysa asistan önceki öğrenciye hatırlatır. Öğrenci makineyi boşalttığını onaylayınca sıradakine haber verir. Öğrenciler birbirinin adını veya telefonunu görmez.'
+ $('explain').textContent=direct?'Önceki öğrenci izin verirse sıradaki öğrenci kendisine doğrudan ulaşır.':'Asistan, öğrencilerin adını ve telefonunu birbirine göstermeden haber verir. İki hatırlatma yanıtsız kalırsa sıradaki öğrenci görevliye ulaşabilir.'
  const name=$('avatar').value
  $('avatarChoice').hidden=direct
  $('persona').textContent=direct?'Doğrudan iletişim':name==='Asistan'?'Randevu asistanı':name+' · Yurt asistanı'
@@ -1050,7 +1116,7 @@ el('horizon').onchange=async()=>{
  $('drop').setAttribute('d',name==='Damla'?'M25 1Q46 22 46 30A21 21 0 0 1 4 30Q4 22 25 1':'M6 25A12 12 0 0 1 17 9A12 12 0 0 1 39 15A12 12 0 0 1 46 34A12 12 0 0 1 30 47A12 12 0 0 1 12 43A12 12 0 0 1 6 25')
  $('drop').setAttribute('fill',name==='Damla'?'#3157d0':'#087565')
  }
- $('step').onclick=()=>{index=(index+1)%3;paint()}
+ $('step').onclick=advance
  $('rewind').onclick=()=>{index=0;paint()}
  $('avatar').onchange=paint
  if($('direct'))for(const key of ['direct','indirect'])$(key).onclick=()=>{index=0;direct=key==='direct';$('direct').setAttribute('aria-pressed',String(direct));$('indirect').setAttribute('aria-pressed',String(!direct));paint()}
